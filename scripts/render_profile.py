@@ -232,7 +232,7 @@ def main():
          "Small projects I did on my own to get a first feel for data and ML.",
          RED,"#ffffff",1,.48,arrow=True)
     tile("focus-v4.svg","INTERESTED IN","AI, Data","& Cloud",
-         "Haven't picked one yet, and I'm keen to learn more in each.",
+         "Mostly AI for now, and keen to learn more about data and cloud.",
          YELLOW,INK,2,.61)
 
     for theme in ("dark", "light"):
