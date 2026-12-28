@@ -21,7 +21,7 @@ GREEN = "#31A354"
 W = 880
 BOTTOM = 12
 TILE_W, TILE_H = 880 / 3 - 8, 210
-REPO_W, REPO_H = 880 / 3 - 8, 190
+REPO_W = 880 / 3 - 8
 
 SERIF = "'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif"
 SANS = "'Avenir Next', Avenir, 'Segoe UI', Helvetica, Arial, sans-serif"
@@ -110,7 +110,7 @@ def text_lines(x, y, lines, lh, attrs):
     )
 
 def hero():
-    h = 380
+    h = 326
     pts = [(650,92),(742,116),(820,74),(690,172),(792,202),(850,154),(722,258),(825,270)]
     edges = [(0,1),(1,2),(0,3),(1,3),(1,5),(2,5),(3,4),(4,5),(3,6),(4,6),(4,7),(5,7)]
     network = []
@@ -145,10 +145,6 @@ def hero():
 </g>
 <text class="r" {d(.12)} x="44" y="184" font-family="{SERIF}" font-size="104" letter-spacing="-2" fill="{INK}">Gustavo</text>
 <text class="r" {d(.26)} x="44" y="282" font-family="{SERIF}" font-style="italic" font-size="108" letter-spacing="-2" fill="url(#nameShine)">Ferreira</text>
-<g class="f" {d(.66)}>
-  <circle class="live" cx="51" cy="338" r="6" fill="{GREEN}"/>
-  <text x="68" y="344" font-family="{MONO}" font-size="15" font-weight="700" letter-spacing=".7" fill="{INK}">OPEN TO A CURRICULAR INTERNSHIP - 2027</text>
-</g>
 {''.join(network)}
 '''
     save("hero-v4.svg", svg(W,h,body,"Gustavo Ferreira — Computer Engineering at ISEP"))
@@ -201,15 +197,17 @@ def section_title(slug, plain, italic, theme):
     save(f"title-{slug}-{theme}-v4.svg", svg(W,64,body,f"{plain} {italic}",bottom=0))
 
 def project_card(filename, title, desc, tech, color, pos, status, cols=3):
-    if cols == 2:
+    if cols == 1:
+        cw, left, right, chars, max_lines = W, 0, 0, 100, 1
+    elif cols == 2:
         cw, left, right, chars, max_lines = W/2 - 6, 6*pos, 6 - 6*pos, 58, 2
     else:
         cw, left, right, chars, max_lines = REPO_W, 4*pos, 8 - 4*pos, 36, 3
     lines = wrap(desc, chars)[:max_lines]
     # Space below the description is based on max_lines, so cards in a row keep the same height.
-    rule_y = max(154, 107 + (max_lines - 1) * 20 + 24)
+    rule_y = 107 + (max_lines - 1) * 20 + 27
     tech_y = rule_y + 20
-    ch = max(REPO_H, tech_y + 16)
+    ch = tech_y + 16
     body = f'''
 <rect width="{cw}" height="{ch}" rx="14" fill="{PAPER_LIGHT}"/>
 <g class="rc" {d(.35+pos*.12)}>
@@ -239,15 +237,12 @@ def main():
         section_title("building", "What I'm", "building", theme)
         section_title("selected", "Selected", "work", theme)
 
-    project_card("current-ccna-v4.svg","CCNA AI Assistant",
-                 "Study assistant that retrieves grounded answers from CCNA course materials.",
-                 "Python · RAG · Embeddings",BLUE,0,"CURRENT PROJECT",cols=2)
     project_card("current-laprizza-v4.svg","LaPrizza",
                  "Restaurant management platform for catalogue, orders, stock and preparation workflows.",
-                 "C# · .NET 8 · DDD",GREEN,1,"CURRENT PROJECT",cols=2)
-    project_card("done-weather-v4.svg","Weather Data Pipeline",
-                 "A first look at data engineering: hourly weather for Porto, Lisbon and Madrid, cleaned and queried with DuckDB.",
-                 "Python · pandas · Parquet · DuckDB · pytest",BLUE,0,"COMPLETED",cols=2)
+                 "C# · .NET 8 · DDD",GREEN,0,"CURRENT PROJECT",cols=1)
+    project_card("done-ccna-v4.svg","CCNA AI Assistant",
+                 "A RAG study assistant for the CCNA: answers grounded in the course material, running locally with Ollama.",
+                 "Python · ChromaDB · Ollama · Streamlit",BLUE,0,"COMPLETED",cols=2)
     project_card("done-bank-v4.svg","Bank Marketing ML",
                  "A first ML project: predicting who subscribes to a term deposit, using only what's known before the call.",
                  "Python · pandas · scikit-learn",RED,1,"COMPLETED",cols=2)
